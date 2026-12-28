@@ -139,6 +139,7 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px}.f{width:10
 .rl2{padding:2px 12px}.rl2>div{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:2px dotted var(--line)}.rl2>div:last-child{border:0}.rl2 svg{width:36px;height:36px;flex:none}.rl2 span{flex:1}.rl2 b{display:block;font-size:14.500px;line-height:1.45}.rl2 small{display:block;font-size:12.500px;color:var(--sub);line-height:1.45}.rl2 .stp{flex:none;margin:0;white-space:nowrap}
 /* 実機のブラウザで見つけた直し */
 .evo{width:calc(100% - 28px)}.nud{margin-bottom:12px}.cel svg.pop,.cel .pop svg{overflow:visible}.yn{z-index:0;opacity:.6}.yd{position:relative;z-index:1}
+@media(display-mode:standalone){html,body,#app{height:100vh}}
 </style>
 </head>
 <body>
@@ -371,12 +372,12 @@ const DATA=[{"id":"v1","name":"第1村","sub":"信頼形成と経営の入口に
   {"n":"引き継ぎを継続し80%到達を目指す","sub":"難しい業務ほど早めに着手、月次で可視化","xp":70,"dl":"2029-11"},
   {"n":"任された後の6ヶ月計画を策定し社長にレビューを受ける","sub":"「何を変えるか」「何を守るか」両方書く、所信表明も準備","xp":60,"dl":"2029-11"},
   {"n":"4年間の成長・承継レポートを作成し全員に共有する","sub":"「やってきた・学んだ・これから」の3部構成、数字と物語で","xp":65,"dl":"2030-03"}]},
- {"id":"d15","name":"全員信頼の最終決戦","period":"2030/2〜2030/5","icon":"ti-crown","tc":"#ffd700","ic":"rgba(255,215,0,0.18)","intro":"全社員が「山縣に任せたい」状態を作る。最終ゴール。","boss":{"name":"任されたい自分","reward":"+50XP・社長就任 👑"},"quests":[
+ {"id":"d15","name":"全員信頼の最終決戦","period":"2030/2〜2030/5","icon":"ti-crown","tc":"#ffd700","ic":"rgba(255,215,0,0.18)","intro":"全社員に、安心してアクアリンクを任せてもらえる状態を作る。最終ゴール。","boss":{"name":"任されたい自分","reward":"+50XP・社長就任 👑"},"quests":[
   {"n":"全リーダーと月1回個別面談を3ヶ月継続する","sub":"各リーダーの懸念を聞いて1つ1つ潰す、「期待されてる感」を伝える","xp":65,"dl":"2030-02"},
   {"n":"自分版ビジョンを文書化し全員に共有する","sub":"社長のビジョンへの敬意、5年後・10年後の絵も","xp":75,"dl":"2030-02"},
   {"n":"定例会で月2件以上の経営提言を自分発信で行う","sub":"「数字+方向性+次の一歩」セット、反対意見も受け入れる","xp":60,"dl":"2030-03"},
-  {"n":"全スタッフと個別対話を行い「山縣に任せたい」状態をつくる","sub":"各人の不安を聞く、5分でもいいので全員と話す","xp":75,"dl":"2030-04"},
-  {"n":"「山縣ならできる」という声が自然に出ている状態を確認する","sub":"強制ではなく自然な状態で、社長から「任せる」が出れば完成","xp":75,"dl":"2030-05"}]},
+  {"n":"全スタッフと個別対話を行い、安心して任せてもらえる状態をつくる","sub":"各人の不安を聞く、5分でもいいので全員と話す","xp":75,"dl":"2030-04"},
+  {"n":"「アクアリンクを任せる」という声が、自然に出ている状態を確認する","sub":"強制ではなく自然な状態で、社長から「任せる」が出れば完成","xp":75,"dl":"2030-05"}]},
  {"id":"d26","name":"ひとり立ちの大海原","period":"2029/6〜2030/5","intro":"1つの会社として成り立つ事業へ。舵をチームに渡す。","boss":{"name":"どっちつかずの渦","reward":"+30XP・大海原の船主"},"draft":1,"quests":[
   {"n":"この事業だけの収支を、毎月自分で説明できるようにする","sub":"本業と分けて見る","xp":45,"dl":"2029-08"},
   {"n":"事業の責任者を決め、判断を任せる","sub":"困った時だけ相談を受ける","xp":55,"dl":"2029-12"},
@@ -562,7 +563,7 @@ document.body.insertAdjacentHTML('afterbegin',SYM);
 /* ===== 6つの物語 =====
    ch は章（2026/6〜、2027/6〜、2028/6〜、2029/6〜）ごとの場所。col=[地面, 崖, 名札] */
 const STORY=[
- {id:'keiei',n:'経営',g:['「山縣ならできる」','と任される'],ic:'d14',at:[78,214],col:['#ffe9b4','#e8b46a','#94620a'],cn:['まわりを知る','会議を動かす','経営チームをつくる','任される'],ch:[['d01','d04','d03','d05'],['d09'],['d24'],['d14','d15']]},
+ {id:'keiei',n:'経営',g:['アクアリンクを','任される'],ic:'d14',at:[78,214],col:['#ffe9b4','#e8b46a','#94620a'],cn:['まわりを知る','会議を動かす','経営チームをつくる','任される'],ch:[['d01','d04','d03','d05'],['d09'],['d24'],['d14','d15']]},
  {id:'sea',n:'移動水族館',g:['1つの会社として','成り立つ'],ic:'d17',at:[312,214],col:['#7fd6ea','#3b93b5','#17638f'],cn:['港をひらく','入り江を育てる','航路をひろげる','ひとり立ちする'],ch:[['d21'],['d17'],['d25'],['d26']]},
  {id:'sales',n:'営業と集客',g:['自分がいなくても','選ばれつづける'],ic:'d19',at:[312,356],col:['#f3b85a','#b9703f','#b0531c'],cn:['道具をそろえる','商談と入口をみがく','ご縁をめぐらせる','選ばれつづける'],ch:[['d22'],['d19','d13'],['d11'],['d27']]},
  {id:'hito',n:'採用と育成',g:['任せられる人が','育ちつづける'],ic:'d18',at:[78,356],col:['#9bd95f','#c98a4f','#3f8f3a'],cn:['声をかける','迎えて話す','教える人を育てる','枝をひろげる'],ch:[['d23'],['d18','d12'],['d28'],['d29']]},
@@ -659,7 +660,7 @@ function tree(L,rs){const G=606;
  const tk=`M170 ${G-6}Q186 ${G-60} 184 420L188 250h14l4 170Q206 ${G-60} 220 ${G-6}z`;
  s+=br.map(b=>`<path d="${b[0]}" fill="none" stroke="${K}" stroke-width="${b[1]+5.5}" stroke-linecap="round"/>`).join('')+`<path d="${tk}" fill="#a56b38" ${o(3)}/>`+br.map(b=>`<path d="${b[0]}" fill="none" stroke="#a56b38" stroke-width="${b[1]}" stroke-linecap="round"/>`).join('')+`<path d="M191 270l-2 150M199 300l2 130" stroke="#7f4f28" stroke-width="2.500" stroke-linecap="round" fill="none"/>`;
  // 梢: 総合力
- const ck=.42+.75*Math.pow(L.sum/60,.7);s+=`<g data-go="grow" class="tier">${leaf(195,238,ck,'#7ccb4a','#a5e068')}</g><path d="M195 26l6 14 15-3-4 15 14 6-14 7 4 14-15-3-6 14-6-14-15 3 4-14-14-7 14-6-4-15 15 3z" fill="#ffc62e" ${o(2.6)}/><rect x="96" y="90" width="198" height="50" rx="14" fill="#fffaf0" ${o(2.6)}/><text x="195" y="109" text-anchor="middle" font-weight="700" font-size="12.500" fill="#6d5234">2030年5月</text><text x="195" y="130" text-anchor="middle" font-family="Kaisei Decol,serif" font-weight="700" font-size="18" fill="${K}">「山縣ならできる」</text>`;
+ const ck=.42+.75*Math.pow(L.sum/60,.7);s+=`<g data-go="grow" class="tier">${leaf(195,238,ck,'#7ccb4a','#a5e068')}</g><path d="M195 26l6 14 15-3-4 15 14 6-14 7 4 14-15-3-6 14-6-14-15 3 4-14-14-7 14-6-4-15 15 3z" fill="#ffc62e" ${o(2.6)}/><rect x="74" y="90" width="242" height="50" rx="14" fill="#fffaf0" ${o(2.6)}/><text x="195" y="109" text-anchor="middle" font-weight="700" font-size="12.500" fill="#6d5234">2030年5月</text><text x="195" y="130" text-anchor="middle" font-family="Kaisei Decol,serif" font-weight="700" font-size="18" fill="${K}">アクアリンクを任される</text>`;
  STORY.forEach((a,i)=>{const[x,y]=a.at,l=L[i],k=.4+.6*Math.pow(l.f,.75);s+=`<g data-sg="${i}" class="tier" role="button" aria-label="${a.n} レベル${l.lv}">${ghost(x,y)}${leaf(x,y+(1-k)*26,k,a.col[0],'#ffffff66')}${l.lv>4?[[-24,-14],[20,-24],[4,8]].slice(0,l.lv-4).map(p=>`<circle cx="${x+p[0]}" cy="${y+p[1]}" r="6" fill="#e5533d" ${o(2)}/>`).join(''):''}<g transform="translate(${x} ${y+30}) scale(.44)">${LM[a.ic]}</g>${l.hero?`<path transform="translate(${x-52} ${y-34})" d="M0-15l4.500 9.500 10 1.300-7.400 7.200 1.900 10.300L0 8.300l-9 5 1.900-10.300-7.400-7.200 10-1.300z" fill="#ffc62e" ${o(2.2)}/>`:''}<rect x="${x-67}" y="${y+36}" width="134" height="46" rx="12" fill="#fffaf0" ${o(2.4)}/><text x="${x-58}" y="${y+55}" font-family="Kaisei Decol,serif" font-weight="700" font-size="15" fill="${K}">${a.n}</text><text x="${x+59}" y="${y+55}" text-anchor="end" font-weight="700" font-size="13" fill="${l.low?'#b03020':'#2a6b2c'}">Lv ${l.lv}</text><rect x="${x-58}" y="${y+64}" width="116" height="9" rx="4.500" fill="#e6d9bd"/><rect x="${x-58}" y="${y+64}" width="${Math.max(9,116*l.f).toFixed(1)}" height="9" rx="4.500" fill="${l.low?'#d2402f':'#3f8f3a'}"/></g>`});
  const b=L.stage>4;s+=`<g data-go="grow" class="tier"><ellipse cx="195" cy="${G-4}" rx="${b?52:38}" ry="9" fill="${K}" opacity=".25"/><image href="${CHAR_IMG[L.stage]}" x="${b?133:151}" y="${G-(b?124:94)}" width="${b?124:88}" height="${b?122:92}" preserveAspectRatio="xMidYMax meet"/></g>`;
  return`<svg viewBox="0 0 390 852" role="img" aria-label="1本の大樹。枝が6つの物語、根が約束">${s}<g data-go="root" class="tier" transform="translate(0 614)"><path d="M0-6q98-14 195 0t195 0v20H0z" fill="#74bd45" ${o(2.6)}/>${under(rs)}</g></svg>`}
@@ -703,7 +704,7 @@ function pathHit(P){const pp=[];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i
    新しい仕掛け（足あと・しずく・宝箱・なかま）の記録は sq4_ext だけに書く。 */
 const PF=DEMO?'demo2_':'',LS={get:k=>{try{return localStorage.getItem(PF+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(PF+k,v)}catch{}},del:k=>{try{localStorage.removeItem(PF+k)}catch{}}};
 const RANKS=[[0,'経営見習い'],[350,'実務攻略者'],[800,'課題探索者'],[1400,'改善突破者'],[2200,'判断修練者'],[3100,'経営攻略者'],[4100,'社長候補'],[5000,'アクアリンク社長']];
-const FORM=[['たね','土の中で、まわりをよく見ている。すべてはここから。'],['めばえ','小さな約束を守りつづけて、芽が出た。'],['ふたばの子','自分の足で歩きだし、課題を探しに行く。'],['若葉の子','動けば、まわりが変わる。その手ごたえをつかんだ。'],['若木','枝を広げて、自分の判断を試していく。'],['守りの木','葉の盾で、仲間と現場を守る。'],['実りの木','育ててきたものが、花と実になって返ってくる。'],['賢者の大樹','足もとに次の芽が集まる。「山縣ならできる」と言われる姿。']];
+const FORM=[['たね','土の中で、まわりをよく見ている。すべてはここから。'],['めばえ','小さな約束を守りつづけて、芽が出た。'],['ふたばの子','自分の足で歩きだし、課題を探しに行く。'],['若葉の子','動けば、まわりが変わる。その手ごたえをつかんだ。'],['若木','枝を広げて、自分の判断を試していく。'],['守りの木','葉の盾で、仲間と現場を守る。'],['実りの木','育ててきたものが、花と実になって返ってくる。'],['賢者の大樹','足もとに次の芽が集まる。アクアリンクを任される姿。']];
 const PWR=['経営判断','問題改善','仕組み化','人材育成'];
 // ダンジョンごとの能力（前の版では割り当てが抜けていて、0のままだった）
 const SOF={},DST={d01:0,d02:3,d03:0,d04:1,d05:2,d06:1,d07:1,d08:0,d09:2,d10:2,d11:2,d12:3,d13:0,d14:0,d15:3,d16:2,d17:0,d18:3,d19:1,d20:0};
@@ -996,6 +997,9 @@ function demoSeed(){if(!DEMO||LS.get('sq4'))return;const done={};for(const[d,n]o
 function demoX(){if(!DEMO||LS.get('sq4_ext'))return;loadX();const n=new Date(),w=(n.getDay()+6)%7;for(const i of[1,2,4,5,8,9]){const d=new Date(n);d.setDate(n.getDate()-i);EX.day[dkey(d)]={s:1}}EX.steps={'d03-3':[dkey(new Date(n-1728e5)),dkey(new Date(n-864e5))]};EX.root={k01:{k:[1,2,4,6].map(i=>dkey(new Date(n-864e5*i))),a:[]},k07:{k:[dkey(new Date(n-4*864e5))],a:[]},k14:{k:[2,5].map(i=>dkey(new Date(n-864e5*i))),a:[dkey(new Date(n-3*864e5))]}};EX.drop=3;EX.got={n1:1,n3:1,n9:2,n5:1};saveX()}
 function boot(){demoSeed();load();uqSeed();demoX();loadX();if(EX.intro){EX.intro=0;saveX();cel.push({k:'intro'})}}
 boot();if(DEMO)A.insertAdjacentHTML('afterbegin','<div id="demo"><span>試作です。中の記録は見本で、いつものアプリの記録には触れません。</span><button data-dmo>試す</button></div>');
+/* iPhoneのホーム画面から開くと、高さが時計の帯の分だけ短く出る。画面いっぱいに合わせる */
+function fitH(){const f=navigator.standalone===true&&innerWidth==screen.width,d=screen.height-document.documentElement.clientHeight;A.style.height=f&&d>0&&d<100?screen.height+'px':''}
+fitH();addEventListener('resize',fitH);addEventListener('pageshow',fitH);
 show();if(cel.length)celNext();
 
 </script>
