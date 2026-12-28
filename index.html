@@ -1827,6 +1827,36 @@ function updateUQStats(){
 /* load urgent quests on init */
 uqLoad();
 
+/* ── 2027年の目標から出た緊急クエスト（各端末で1回だけ追加）──
+   ・追加するだけで、XP・達成記録・既存の緊急クエストには触らない
+   ・追加済みのidは sq4_uq_seed に残すので、削除したクエストは復活しない
+   ・元に戻すときは、このブロックを消す */
+const UQ_SEED=[
+  {id:'uq-g27-1',n:'人と約束した期日を全部書き出し、守れたかに印をつける',sub:'守れなかったものは理由もひと言。月末に「守れた割合」を出す',xp:50,dl:'202701',stat:2},
+  {id:'uq-g27-2',n:'電話でのアポ取りを10件やってみる',sub:'取れた電話と取れなかった電話の違いをメモ、上手くやろうとしない',xp:80,dl:'202701',stat:1},
+  {id:'uq-g27-3',n:'大きな仕事3つで、始める前に「ゴールの絵」を自分で描く',sub:'AIに頼らず自分の言葉で。かかる時間の見込みも書き、終わったら実際と比べる',xp:80,dl:'202702',stat:0},
+  {id:'uq-g27-4',n:'受けた指摘を種類ごとに数え、多いもの3つを出す',sub:'1件ずつ直すより「同じ根っこ」を見つける',xp:50,dl:'202702',stat:1},
+  {id:'uq-g27-5',n:'迷った判断を1つ選び、相手の気持ちを3段先まで書く',sub:'「こう言う→こう感じる→次にこう動く」まで。判断の軸の材料になる',xp:50,dl:'202703',stat:0},
+];
+function uqSeed(){
+  try{
+    const raw=localStorage.getItem('sq4_uq');
+    if(raw&&!Array.isArray(JSON.parse(raw)))return; // 読めない記録は上書きしない
+    const seeded=JSON.parse(localStorage.getItem('sq4_uq_seed')||'[]');
+    const cur=Array.isArray(ST.uq)?ST.uq:[];
+    const add=UQ_SEED.filter(q=>!seeded.includes(q.id)&&!cur.some(x=>x.id===q.id));
+    if(add.length){
+      const now=new Date().toISOString();
+      // 一覧は後ろから表示されるので、期限の近いものが上に来るよう逆順で足す
+      const next=cur.concat(add.slice().reverse().map(q=>({...q,done:false,createdAt:now})));
+      localStorage.setItem('sq4_uq',JSON.stringify(next));
+      ST.uq=next;
+    }
+    localStorage.setItem('sq4_uq_seed',JSON.stringify([...new Set([...seeded,...UQ_SEED.map(q=>q.id)])]));
+  }catch(e){}
+}
+uqSeed();
+
 let toastTimer;
 function showToast(msg){
   const t=document.getElementById('toast');
